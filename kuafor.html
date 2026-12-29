@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boş Koltuk Kuaför</title><meta name="description" content="Kuaför girişi"><meta name="theme-color" content="#14182b">
+<link rel="icon" type="image/png" sizes="512x512" href="simge.png"><link rel="apple-touch-icon" href="simge.png">
+<link rel="manifest" href="kuafor.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Boş Koltuk"><meta name="robots" content="noindex">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#14182b;color:#fff;font:17px/1.5 system-ui,sans-serif}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+#b{position:fixed;inset:0;z-index:1;background:#14182b;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;gap:14px}#b[hidden]{display:none}#b img{width:112px;height:112px;border-radius:24px}#b p{margin:0;max-width:34ch}a{color:#fff}</style></head><body>
+<div id="b"><img src="simge.png" alt=""><p id="m">Boş Koltuk açılıyor…</p></div>
+<script src="adres.js"></script>
+<script>
+(function(){
+  var KUAFOR=true,q=new URLSearchParams(location.search),m=document.getElementById('m'),b=document.getElementById('b');
+  if(!KUAFOR&&q.has('kuafor')){location.replace('kuafor.html');return}
+  var u=String(typeof UYGULAMA==='string'?UYGULAMA:'').trim().replace(/[?#].*$/,'');
+  if(!/^https:\/\/script\.google\.com\/[\w\/.\-]+\/exec$/.test(u)){m.textContent='Kurulum eksik: adres.js dosyasına uygulamanın /exec ile biten adresini yaz.';return}
+  var p=new URLSearchParams();if(KUAFOR)p.set('kuafor','1');else['k','r'].forEach(function(x){if(q.get(x))p.set(x,q.get(x))});
+  var adres=u+(p.toString()?'?'+p:''),f=document.createElement('iframe');f.title='Boş Koltuk';f.allow='clipboard-write';
+  // Yalnızca kendi açtığımız pencerenin içindeki sayfa kayıt okuyup yazabilir
+  function bizim(w){for(var i=0;w&&i<6;i++){if(w===f.contentWindow)return true;if(w===w.parent)return false;w=w.parent}return false}
+  addEventListener('message',function(e){var d=e.data;if(!d||!d.bk||!/^https:\/\/[a-z0-9\-]+\.googleusercontent\.com$/.test(e.origin)||!bizim(e.source))return;
+    if(d.bk==='yaz'&&/^bk_[a-z]+$/.test(d.k)){try{localStorage.setItem(d.k,JSON.stringify(d.v===undefined?null:d.v))}catch(x){}}
+    if(d.bk==='oku'){var o={};['bk_otr','bk_rnd','bk_kisi'].forEach(function(k){try{var s=localStorage.getItem(k);if(s)o[k]=JSON.parse(s)}catch(x){}});e.source.postMessage({bk:'depo',d:o},e.origin);b.hidden=true}});
+  setTimeout(function(){if(!b.hidden){m.innerHTML='Beklenenden uzun sürdü. <a></a>';var a=m.querySelector('a');a.href=adres;a.textContent='Doğrudan aç'}},12000);
+  f.src=adres;document.body.appendChild(f);
+})();
+</script></body></html>
